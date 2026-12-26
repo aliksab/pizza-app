@@ -1,94 +1,273 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-html {
-    scroll-behavior: smooth;
-}
-
-@media screen and (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-@layer base {
-    :root {
-        --foreground: 20 14.3% 4.1%;
-
-        --card: 0 0% 100%;
-        --card-foreground: 20 14.3% 4.1%;
-
-        --popover: 0 0% 100%;
-        --popover-foreground: 20 14.3% 4.1%;
-
-        --primary: 22 100% 50%;
-        --primary-foreground: 60 9.1% 97.8%;
-
-        --secondary: 32 100% 98%;
-        --secondary-foreground: 24 9.8% 10%;
-
-        --muted: 60 4.8% 95.9%;
-        --muted-foreground: 25 5.3% 44.7%;
-
-        --accent: 60 4.8% 95.9%;
-        --accent-foreground: 24 9.8% 10%;
-
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 60 9.1% 97.8%;
-
-        --border: 20 5.9% 90%;
-        --input: 0 0% 90%;
-        --ring: 24.6 95% 53.1%;
-        --radius: 1rem;
-    }
-}
-
 * {
-    font-family: var(--font-nunito), sans-serif;
+    box-sizing: border-box;
 }
-
-.scrollbar::-webkit-scrollbar {
-    width: 4px;
+body {
+    margin: 0;
+    color: #242b24;
+    background: #faf8f3;
+    font:
+        16px/1.5 system-ui,
+        sans-serif;
+    --accent: #a6371b;
 }
-
-.scrollbar::-webkit-scrollbar-track {
-    border-radius: 6px;
-    background: #fff;
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 16px 4vw 120px;
 }
-
-.scrollbar::-webkit-scrollbar-thumb {
-    background: #dbdadd;
-    border-radius: 6px;
+header,
+.row,
+nav,
+footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 12px 0;
 }
-
-.scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #dbdadd;
+header {
+    border-bottom: 1px solid #deded5;
 }
-
-@layer utilities {
-    .text-balance {
-        text-wrap: balance;
+header img {
+    width: 44px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+strong {
+    font-size: 20px;
+}
+h1,
+h2,
+p {
+    margin: 0;
+}
+h1 {
+    font:
+        bold clamp(42px, 8vw, 82px)/1.15 Georgia,
+        serif;
+    letter-spacing: -0.04em;
+}
+h2 {
+    font-size: 21px;
+    line-height: 1.2;
+}
+p,
+small {
+    color: #5c645d;
+    white-space: pre-line;
+}
+small {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+a {
+    color: var(--accent);
+}
+.intro {
+    padding: 38px 0 16px;
+    display: grid;
+    gap: 10px;
+}
+button,
+input,
+textarea,
+select {
+    border-radius: 14px;
+    padding: 12px 15px;
+    font: inherit;
+    min-width: 0;
+}
+button {
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    min-height: 44px;
+}
+button:hover {
+    filter: brightness(0.91);
+}
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+.light {
+    background: #eaeae2;
+    color: #263528;
+}
+input,
+select,
+textarea {
+    width: 100%;
+    background: white;
+    color: inherit;
+    border: 1px solid #d5d6cc;
+}
+input:is([type='checkbox'], [type='radio'], [type='color']) {
+    width: auto;
+    margin: 6px;
+    accent-color: var(--accent);
+}
+input[type='color'] {
+    height: 50px;
+    padding: 2px;
+}
+textarea {
+    min-height: 105px;
+}
+nav {
+    justify-content: start;
+    overflow: auto;
+    position: sticky;
+    top: 0;
+    background: #faf8f3;
+    z-index: 2;
+}
+nav button {
+    white-space: nowrap;
+}
+section,
+span,
+article {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.row span {
+    flex: 1;
+}
+.filters,
+.grid,
+.split {
+    display: grid;
+    gap: 16px;
+    margin: 18px 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+.filters {
+    grid-template-columns: 2fr 1fr 1fr auto;
+}
+.split {
+    grid-template-columns: 1fr 1fr;
+}
+article,
+form,
+dialog {
+    background: white;
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1px solid #e8e5de;
+}
+article p {
+    flex: 1;
+}
+article img,
+.art {
+    width: 100%;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+    border-radius: 16px;
+}
+.art {
+    background: radial-gradient(
+        circle,
+        #fff6db 33%,
+        #eac692 34% 37%,
+        #f2e7d4 38%
+    );
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font: bold 62px Georgia;
+}
+form {
+    max-width: 660px;
+    margin: 14px auto;
+}
+dialog:not([open]) {
+    display: none;
+}
+dialog {
+    color: inherit;
+    width: min(96vw, 540px);
+    max-width: 96vw;
+    max-height: 92dvh;
+    overflow: auto;
+    display: block;
+}
+dialog::backdrop {
+    background: #17261cc2;
+}
+dialog form {
+    padding: 0;
+    border: 0;
+}
+dialog header {
+    position: sticky;
+    top: -18px;
+    background: white;
+}
+dialog section {
+    padding: 20px 0;
+}
+output {
+    color: #8f341e;
+    font-weight: 600;
+    position: sticky;
+    bottom: 0;
+    background: white;
+    display: block;
+    z-index: 3;
+}
+.basket {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 450px);
+    box-shadow: 0 10px 24px #352a1930;
+    padding: 18px;
+    z-index: 3;
+}
+footer,
+header {
+    flex-wrap: wrap;
+}
+.row button {
+    padding: 10px;
+}
+.row input {
+    flex: 1;
+}
+summary {
+    cursor: pointer;
+}
+@media (max-width: 740px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
     }
-}
-
-@layer base {
-    * {
-        @apply border-border;
+    .split {
+        grid-template-columns: 1fr;
     }
-    body {
-        @apply bg-background text-foreground;
+    .intro {
+        padding-top: 22px;
     }
-}
-
-#nprogress .bar {
-    @apply bg-primary !important;
-}
-
-#nprogress .peg {
-    @apply shadow-md shadow-primary !important;
-}
-
-#nprogress .spinner-icon {
-    @apply border-t-primary border-l-primary !important;
+    main {
+        padding-top: 4px;
+    }
+    dialog {
+        padding: 14px;
+    }
+    article {
+        gap: 10px;
+    }
+    .row {
+        flex-wrap: wrap;
+    }
 }

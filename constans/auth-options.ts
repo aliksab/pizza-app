@@ -44,7 +44,7 @@ export const authOptions: AuthOptions = {
                     where: values
                 })
 
-                if (!findUser) {
+                if (!findUser || findUser.provider) {
                     return null
                 }
 
@@ -75,13 +75,18 @@ export const authOptions: AuthOptions = {
         strategy: 'jwt'
     },
     callbacks: {
-        async signIn({ user, account }) {
+        async signIn({ user, account, profile }) {
             try {
                 if (account?.provider === 'credentials') {
                     return true
                 }
 
-                if (!user.email) {
+                if (
+                    !user.email ||
+                    (account?.provider === 'google' &&
+                        !(profile as { email_verified?: boolean })
+                            ?.email_verified)
+                ) {
                     return false
                 }
 
@@ -98,6 +103,11 @@ export const authOptions: AuthOptions = {
                 })
 
                 if (findUser) {
+                    if (
+                        findUser.provider !== account?.provider ||
+                        findUser.providerId !== account?.providerAccountId
+                    )
+                        return false
                     await prisma.user.update({
                         where: {
                             id: findUser.id
@@ -115,7 +125,7 @@ export const authOptions: AuthOptions = {
                     data: {
                         email: user.email,
                         fullName: user.name || 'User #' + user.id,
-                        password: hashSync(user.id.toString(), 10),
+                        password: hashSync(crypto.randomUUID(), 10),
                         verified: new Date(),
                         provider: account?.provider,
                         providerId: account?.providerAccountId

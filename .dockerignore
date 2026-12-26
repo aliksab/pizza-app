@@ -1,0 +1,9 @@
+.env*
+.git
+.codex
+node_modules
+.next
+backups
+*.log
+*.patch
+*.tsbuildinfo

@@ -1,160 +1,226 @@
 generator client {
-    provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-    provider= "postgresql"
-    url = env("POSTGRES_URL")
-    directUrl = env("POSTGRES_URL_NON_POOLING")
+  provider  = "postgresql"
+  url       = env("POSTGRES_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
 model User {
-    id Int @id @default(autoincrement())
+  points Int @default(0)
+  id     Int @id @default(autoincrement())
 
-    fullName String
-    email String @unique
-    password String
-    role UserRole @default(USER)
-    verified DateTime?
+  fullName String
+  email    String    @unique
+  password String
+  role     UserRole  @default(USER)
+  verified DateTime?
 
-    provider String?
-    providerId String?
+  provider   String?
+  providerId String?
 
-    cart Cart?
-    order Order[]
-    verificationCode VerificationCode?
-    
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  cart             Cart?
+  order            Order[]
+  verificationCode VerificationCode?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Category {
-    id Int @id @default(autoincrement())
-    name String @unique
-    products Product[]
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Product {
-    id Int @id @default(autoincrement())
+  description String  @default("")
+  available   Boolean @default(true)
+  weight      String  @default("")
+  id          Int     @id @default(autoincrement())
 
-    name String
-    imageUrl String
+  name     String
+  imageUrl String
 
-    ingredients Ingredient[]
-    items ProductItem[]
+  ingredients Ingredient[]
+  items       ProductItem[]
 
-    category Category @relation(fields: [categoryId], references: [id])
-    categoryId Int
-    
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model ProductItem {
-    id Int @id @default(autoincrement())
+  label  String  @default("")
+  active Boolean @default(true)
+  id     Int     @id @default(autoincrement())
 
-    price Int
-    size Int?
-    pizzaType Int?
+  price     Int
+  size      Int?
+  pizzaType Int?
 
-    cartItems CartItem[]
+  cartItems CartItem[]
 
-    product Product @relation(fields: [productId], references: [id])
-    productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
 }
 
 model Ingredient {
-    id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    name String
-    price Int
-    imageUrl String
+  name     String
+  price    Int
+  imageUrl String
 
-    products Product[]
-    cartItems CartItem[]
+  products  Product[]
+  cartItems CartItem[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Cart {
-    id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    user User? @relation(fields: [userId], references: [id])
-    userId Int? @unique
+  user   User? @relation(fields: [userId], references: [id])
+  userId Int?  @unique
 
-    items CartItem[]
+  items CartItem[]
 
-    token String
-    totalAmount Int @default(0)
+  token       String
+  totalAmount Int    @default(0)
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CartItem {
-    id Int @id @default(autoincrement())
-    
-    cart Cart @relation(fields: [cartId], references: [id])
-    cartId Int
+  id Int @id @default(autoincrement())
 
-    productItem ProductItem @relation(fields: [productItemId], references: [id])
-    productItemId Int
+  cart   Cart @relation(fields: [cartId], references: [id])
+  cartId Int
 
-    quantity Int
+  productItem   ProductItem @relation(fields: [productItemId], references: [id])
+  productItemId Int
 
-    ingredients Ingredient[]
-    
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  quantity Int
+
+  ingredients Ingredient[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Order {
-    id Int @id @default(autoincrement())
+  policySnapshot Json?
+  requestKey     String?   @unique
+  stage          String    @default("ARCHIVE")
+  method         String    @default("legacy")
+  pickup         Boolean   @default(false)
+  fee            Int       @default(0)
+  spent          Int       @default(0)
+  earned         Int       @default(0)
+  discount       Int       @default(0)
+  consent        String    @default("")
+  paymentUrl     String?
+  refundId       String?
+  refundAt       DateTime?
+  id             Int       @id @default(autoincrement())
 
-    user User? @relation(fields: [userId], references: [id])
-    userId Int?
-    
-    token String
+  user   User? @relation(fields: [userId], references: [id])
+  userId Int?
 
-    totalAmount Int
-    status OrderStatus
-    paymentId String?
+  token String
 
-    items Json
+  totalAmount Int
+  status      OrderStatus
+  paymentId   String?
 
-    fullName String
-    email String
-    phone String
-    address String
-    comment String
+  items Json
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  fullName String
+  email    String
+  phone    String
+  address  String
+  comment  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model VerificationCode {
-    id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-    user User @relation(fields: [userId], references: [id])
-    userId Int @unique
+  user   User @relation(fields: [userId], references: [id])
+  userId Int  @unique
 
-    code String
-    createdAt DateTime @default(now())
+  code      String
+  createdAt DateTime @default(now())
 
-    @@unique([userId, code])
+  @@unique([userId, code])
 }
 
 enum OrderStatus {
-    PENDING
-    SUCCEEDED
-    CANCELLED
+  PENDING
+  SUCCEEDED
+  CANCELLED
 }
 
 enum UserRole {
-    USER
-    ADMIN
+  USER
+  ADMIN
+}
+
+model Cafe {
+  id        Int      @id @default(1)
+  name      String   @default("Местная кухня")
+  color     String   @default("#a6371b")
+  logo      String   @default("")
+  phone     String   @default("")
+  address   String   @default("")
+  seller    String   @default("")
+  terms     String   @default("")
+  privacy   String   @default("")
+  open      String   @default("10:00")
+  close     String   @default("22:00")
+  paused    Boolean  @default(true)
+  minimum   Int      @default(0)
+  fee       Int      @default(150)
+  free      Int      @default(2000)
+  promo     String   @default("")
+  discount  Int      @default(0)
+  reward    Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model Session {
+  token   String   @id
+  role    String
+  userId  Int?
+  expires DateTime
+}
+
+model Job {
+  reference String?
+  createdAt DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  orderId   Int
+  channel   String
+  event     String
+  due       DateTime @default(now())
+  attempts  Int      @default(0)
+  done      Boolean  @default(false)
+}
+
+model Photo {
+  id   String @id
+  data Bytes
 }
